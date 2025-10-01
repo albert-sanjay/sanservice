@@ -1,5 +1,5 @@
 server:
-  port: 8020
+  port: 8011
 
 spring:
   application:
@@ -24,3 +24,5 @@ spring:
     locations: classpath:db/migrations
     baseline-on-migrate: true
     clean-disabled: true
+
+logging.level.org.zalando.logbook.Logbook: TRACE

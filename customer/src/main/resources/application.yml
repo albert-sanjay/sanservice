@@ -24,3 +24,5 @@ spring:
     locations: classpath:db/migrations
     baseline-on-migrate: true
     clean-disabled: true
+
+logging.level.org.zalando.logbook.Logbook: TRACE

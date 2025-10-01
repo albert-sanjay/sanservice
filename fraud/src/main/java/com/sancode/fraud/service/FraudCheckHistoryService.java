@@ -7,6 +7,8 @@ import com.sancode.fraud.repository.FraudCheckHistoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+
 @Service
 @RequiredArgsConstructor
 public class FraudCheckHistoryService {
@@ -15,8 +17,13 @@ public class FraudCheckHistoryService {
     private final FraudCheckHistoryMapper fraudCheckHistoryMapper;
 
     public boolean isFraudelentCutomer(Long customerId) {
-//        FraudCheckHistory  fraudCheckHistory= fraudCheckHistoryRepository.findByCustomerId(customerId);
-//        return fraudCheckHistoryMapper.toDto(fraudCheckHistory);
+        fraudCheckHistoryRepository.save(
+                FraudCheckHistory.builder()
+                        .isFraudster(false)
+                        .customerId(customerId)
+                        .createdAt(LocalDateTime.now())
+                        .build()
+        );
         return false;
     }
 
