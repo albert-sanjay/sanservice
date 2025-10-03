@@ -25,4 +25,9 @@ spring:
     baseline-on-migrate: true
     clean-disabled: true
 
+eureka:
+  client:
+    service-url:
+      default-zone: http://localhost:8761/eureka
+
 logging.level.org.zalando.logbook.Logbook: TRACE

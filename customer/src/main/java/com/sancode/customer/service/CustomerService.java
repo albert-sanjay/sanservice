@@ -1,8 +1,8 @@
 package com.sancode.customer.service;
 
-import com.sancode.customer.config.CustomerConfig;
+import com.sancode.clients.fraud.FraudCheckResponse;
+import com.sancode.clients.fraud.FraudClient;
 import com.sancode.customer.dto.CustomerDto;
-import com.sancode.customer.dto.response.FraudCheckResponse;
 import com.sancode.customer.mapper.CustomerDtoMapper;
 import com.sancode.customer.model.Customer;
 import com.sancode.customer.repository.CustomerRepository;
@@ -17,6 +17,7 @@ public class CustomerService {
     private final CustomerRepository customerRepository;
     private final CustomerDtoMapper customerDtoMapper;
     private final RestTemplate restTemplate;
+    private final FraudClient fraudClient;
 
     // todo: check if fraudster
     // todo: send notificaiton
@@ -24,13 +25,9 @@ public class CustomerService {
         Customer customer = customerDtoMapper.toEntity(customerDto);
         customer = customerRepository.saveAndFlush(customer);
 
-        FraudCheckResponse faudCheckResponse = restTemplate.getForObject(
-                "http://localhost:8011/api/v1/fraud-check/{customerId}",
-                FraudCheckResponse.class,
-                customer.getCustomerId()
-        );
+        FraudCheckResponse fraudCheckResponse = fraudClient.isFraudster(customer.getCustomerId());
 
-        if (faudCheckResponse.isFraudster()){
+        if (fraudCheckResponse.isFraudster()){
             throw new IllegalStateException("fraudster");
         }
 

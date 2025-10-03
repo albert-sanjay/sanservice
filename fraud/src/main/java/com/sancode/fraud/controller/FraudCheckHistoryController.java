@@ -1,6 +1,6 @@
 package com.sancode.fraud.controller;
 
-import com.sancode.fraud.dto.response.FraudCheckResponse;
+import com.sancode.clients.fraud.FraudCheckResponse;
 import com.sancode.fraud.service.FraudCheckHistoryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

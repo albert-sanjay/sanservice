@@ -15,6 +15,9 @@
   <modules>
     <module>customer</module>
       <module>fraud</module>
+    <module>eureka-server</module>
+    <module>clients</module>
+    <module>notifications</module>
   </modules>
 
   <properties>
@@ -23,6 +26,7 @@
     <maven.compiler.target>17</maven.compiler.target>
     <spring.boot.dependencies.version>3.5.5</spring.boot.dependencies.version>
     <spring.boot.maven.plugin.version>3.5.5</spring.boot.maven.plugin.version>
+    <sping.cloud-version>2025.0.0</sping.cloud-version>
   </properties>
 
   <dependencyManagement>
@@ -31,6 +35,14 @@
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-dependencies</artifactId>
         <version>${spring.boot.dependencies.version}</version>
+        <scope>import</scope>
+        <type>pom</type>
+      </dependency>
+
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-dependencies</artifactId>
+        <version>${sping.cloud-version}</version>
         <scope>import</scope>
         <type>pom</type>
       </dependency>
@@ -60,6 +72,11 @@
       <groupId>org.zalando</groupId>
       <artifactId>logbook-spring-boot-starter</artifactId>
       <version>3.9.0</version>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.cloud</groupId>
+      <artifactId>spring-cloud-starter-openfeign</artifactId>
     </dependency>
 
     <dependency>
