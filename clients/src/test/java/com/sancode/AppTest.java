@@ -1,4 +1,4 @@
-package com.sancode.customer;
+package com.sancode;
 
 import junit.framework.Test;
 import junit.framework.TestCase;

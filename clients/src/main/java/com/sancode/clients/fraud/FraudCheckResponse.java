@@ -1,4 +1,4 @@
-package com.sancode.fraud.dto.response;
+package com.sancode.clients.fraud;
 
 public record FraudCheckResponse(Boolean isFraudster) {
 }

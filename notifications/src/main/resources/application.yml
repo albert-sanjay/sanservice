@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: notifications
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/notificationms
+    username: postgres
+    password: postgres
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    user: postgres
+    password: postgres
+    enabled: true
+    locations: classpath:db/migrations
+    baseline-on-migrate: true
+    clean-disabled: true
+
+server:
+  port: 8014
+
+eureka:
+  client:
+    service-url:
+      default-zone: http://localhost:8761/eureka
+
